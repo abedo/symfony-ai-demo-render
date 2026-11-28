@@ -4,7 +4,7 @@ AI agent guidance for the Symfony AI demo application.
 
 ## Project Overview
 
-Symfony 8.0 demo application showcasing the Symfony AI components: RAG over the Symfony blog, streaming chat, multi-agent orchestration, voice/speech, image cropping, webcam video captioning, YouTube transcript Q&A, Wikipedia-grounded answers, a chat drawing its tools from remote MCP servers, a demo MCP server, and the AI Mate development CLI.
+Symfony 8.2 demo application showcasing the Symfony AI components: RAG over the Symfony blog, streaming chat, multi-agent orchestration, voice/speech, image cropping, webcam video captioning, YouTube transcript Q&A, Wikipedia-grounded answers, a chat drawing its tools from remote MCP servers, a demo MCP server, and the AI Mate development CLI.
 
 ## Development Commands
 
@@ -15,7 +15,7 @@ composer install
 echo "OPENAI_API_KEY='sk-...'" > .env.local   # HUGGINGFACE_API_KEY only if you wire HF agents
 
 # Vector store must be set up before indexing
-symfony console ai:store:setup ai.store.postgres.symfony_blog
+symfony console ai:store:setup symfony_blog
 symfony console ai:store:index blog -vv
 symfony console ai:store:retrieve blog "Week of Symfony"
 

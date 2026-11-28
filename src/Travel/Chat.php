@@ -56,14 +56,14 @@ final class Chat
     {
         $messages = $this->loadMessages();
 
-        $messages->add(Message::ofUser($message));
+        $messages = $messages->with(Message::ofUser($message));
         $itinerary = $this->agent->call($messages, ['response_format' => Itinerary::class])->asObject();
 
         \assert($itinerary instanceof Itinerary);
 
         $assistantMessage = Message::ofAssistant($itinerary->toString());
         $assistantMessage->getMetadata()->add('itinerary', $itinerary);
-        $messages->add($assistantMessage);
+        $messages = $messages->with($assistantMessage);
 
         $this->saveMessages($messages);
     }
