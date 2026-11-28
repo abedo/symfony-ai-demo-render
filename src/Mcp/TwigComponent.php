@@ -13,6 +13,7 @@ namespace App\Mcp;
 
 use Symfony\AI\McpBundle\Client\McpClientInterface;
 use Symfony\AI\Platform\Message\MessageInterface;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveAction;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
@@ -28,6 +29,7 @@ final class TwigComponent
 
     public function __construct(
         private readonly Chat $mcp,
+        #[Target('remotes')]
         private readonly McpClientInterface $remotes,
     ) {
     }

@@ -24,7 +24,7 @@ What you need to run this demo:
 This small demo sits on top of following technologies:
 
 * [PHP >= 8.4](https://www.php.net/releases/8.4/en.php)
-* [Symfony 8.1 incl. Twig, Asset Mapper & UX](https://symfony.com/)
+* [Symfony 8.2 incl. Twig, Asset Mapper & UX](https://symfony.com/)
 * [Bootstrap 5](https://getbootstrap.com/docs/5.0/getting-started/introduction/)
 * [OpenAI's GPT & Embeddings](https://platform.openai.com/docs/overview)
 * [PostgreSQL with pgvector](https://github.com/pgvector/pgvector)
@@ -76,7 +76,7 @@ You should be able to see the `OPENAI_API_KEY` in the list of environment variab
 To initialize the vector store, you need to run the following command:
 
 ```shell
-symfony console ai:store:setup ai.store.postgres.symfony_blog
+symfony console ai:store:setup symfony_blog
 symfony console ai:store:index blog -vv
 ```
 
@@ -130,7 +130,7 @@ Screenshots of failing tests are written to `var/error-screenshots/`.
 
 ## Functionality
 
-* The chatbot application is a simple and small Symfony 8.1 application.
+* The chatbot application is a simple and small Symfony 8.2 application.
 * The UI is coupled to a [Twig LiveComponent](https://symfony.com/bundles/ux-live-component/current/index.html), that integrates different `Chat` implementations on top of the user's session.
 * You can reset the chat context by hitting the `Reset chat` button in the top right corner.
 * You find eleven different usage scenarios in the upper navbar.

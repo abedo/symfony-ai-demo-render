@@ -16,11 +16,13 @@ use Symfony\AI\Platform\Message\Message;
 use Symfony\AI\Platform\Message\MessageBag;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 
 #[AsCommand('app:blog:stream', 'An example command to demonstrate streaming output.')]
 final readonly class StreamCommand
 {
     public function __construct(
+        #[Target('blog')]
         private AgentInterface $blog,
     ) {
     }
